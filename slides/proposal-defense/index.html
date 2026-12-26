@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开题答辩 · 商竞予 · 基于大模型的对话式商品搜索与对比推荐系统</title>
+<style>
+  :root{
+    --blue:#1f4e9c; --blue2:#2f6fd0; --light:#eef4fd; --ink:#1c2735; --sub:#51607a;
+    --line:#d7e2f2; --accent:#0ea5a4; --warn:#e08a1e; --bg:#f6f9ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0d1b33;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+  .deck{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;width:min(96vw,calc(96vh*16/9));aspect-ratio:16/9;background:var(--bg);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.45);padding:4.2% 5%;display:none;flex-direction:column;overflow:hidden}
+  .slide.active{display:flex;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .kicker{font-size:clamp(12px,1.1vw,15px);color:var(--blue2);font-weight:700;letter-spacing:.18em;margin-bottom:.5em}
+  h1{font-size:clamp(26px,3.1vw,44px);line-height:1.25;color:var(--blue);font-weight:800}
+  h2{font-size:clamp(22px,2.3vw,34px);color:var(--blue);font-weight:800;margin-bottom:1.1em;display:flex;align-items:center;gap:.5em}
+  h2::before{content:"";width:.22em;height:1.05em;background:linear-gradient(var(--blue2),var(--accent));border-radius:4px;display:inline-block}
+  p,li{font-size:clamp(14px,1.25vw,19px);line-height:1.75;color:var(--ink)}
+  .sub{color:var(--sub)}
+  .small{font-size:clamp(12px,1vw,15px);color:var(--sub)}
+  strong{color:var(--blue)}
+  /* 封面 */
+  .cover{background:linear-gradient(135deg,#16356e 0%,#1f4e9c 55%,#2f6fd0 100%);color:#fff;justify-content:center}
+  .cover .tag{font-size:clamp(13px,1.2vw,17px);letter-spacing:.35em;color:#bcd4ff;margin-bottom:1.4em}
+  .cover h1{color:#fff;font-size:clamp(26px,3.2vw,46px);max-width:18em}
+  .cover .meta{margin-top:2.4em;display:flex;flex-wrap:wrap;gap:.8em 2.6em;font-size:clamp(14px,1.3vw,20px);color:#dbe8ff}
+  .cover .meta b{color:#fff;font-weight:700}
+  .cover .deco{position:absolute;right:-8vw;top:-8vw;width:34vw;height:34vw;border:2px solid rgba(255,255,255,.12);border-radius:50%}
+  .cover .deco2{position:absolute;right:2vw;bottom:-12vw;width:26vw;height:26vw;border:2px solid rgba(255,255,255,.08);border-radius:50%}
+  /* 网格卡片 */
+  .grid{display:grid;gap:1.1em;flex:1}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2em 1.3em;box-shadow:0 6px 18px rgba(31,78,156,.06)}
+  .card .no{display:inline-flex;width:1.9em;height:1.9em;border-radius:9px;background:var(--light);color:var(--blue);font-weight:800;align-items:center;justify-content:center;margin-bottom:.6em;font-size:1.05em}
+  .card h3{font-size:clamp(15px,1.35vw,21px);color:var(--blue);margin-bottom:.45em}
+  .card p,.card li{font-size:clamp(12.5px,1.08vw,16.5px);line-height:1.65;color:var(--sub)}
+  ul{padding-left:1.2em} li{margin:.35em 0}
+  .lead{font-size:clamp(15px,1.4vw,21px);background:var(--light);border-left:5px solid var(--blue2);padding:.9em 1.2em;border-radius:0 10px 10px 0;margin-bottom:1.1em}
+  .chips{display:flex;flex-wrap:wrap;gap:.7em}
+  .chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.5em 1.1em;font-size:clamp(12.5px,1.1vw,17px);font-weight:600;color:var(--blue)}
+  .chip b{color:var(--accent)}
+  /* 架构层 */
+  .layers{display:flex;flex-direction:column;gap:.7em;flex:1;justify-content:center}
+  .layer{display:grid;grid-template-columns:13em 1fr;gap:1em;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.8em 1.2em}
+  .layer .lname{font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:8px;text-align:center;padding:.55em .4em;font-size:clamp(13px,1.15vw,18px)}
+  .layer .ldesc{font-size:clamp(12.5px,1.1vw,17px);color:var(--sub)}
+  .flow{margin-top:1em;text-align:center;font-size:clamp(12.5px,1.1vw,17px);color:var(--blue);font-weight:700}
+  .flow span{display:inline-block;background:var(--light);border:1px solid var(--line);border-radius:8px;padding:.4em .8em;margin:.2em}
+  .arrow{color:var(--accent);margin:0 .2em}
+  /* 时间轴 */
+  .tl{display:grid;grid-template-columns:repeat(2,1fr);gap:.7em 1.4em;flex:1;align-content:center}
+  .tl .item{display:grid;grid-template-columns:9.5em 1fr;gap:.8em;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7em 1em}
+  .tl .date{color:var(--blue2);font-weight:800;font-size:clamp(11.5px,1vw,15px);line-height:1.5}
+  .tl .ev{font-size:clamp(12.5px,1.08vw,16.5px);color:var(--ink);line-height:1.55}
+  /* 目录 */
+  .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:1em 2em;flex:1;align-content:center}
+  .toc .t{display:flex;align-items:center;gap:.9em;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1em 1.3em;font-weight:700;color:var(--ink);font-size:clamp(14px,1.3vw,20px)}
+  .toc .t i{font-style:normal;color:var(--blue2);font-size:1.3em;font-weight:800}
+  /* 结束 */
+  .end{background:linear-gradient(135deg,#16356e,#2f6fd0);color:#fff;align-items:center;text-align:center;justify-content:center}
+  .end h2{color:#fff;font-size:clamp(30px,4vw,56px);justify-content:center}
+  .end h2::before{display:none}
+  .end p{color:#d5e4ff;font-size:clamp(15px,1.5vw,22px);margin-top:1em}
+  /* 控件 */
+  .hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(13,27,51,.72);color:#cdd9f0;border-radius:999px;padding:7px 16px;font-size:13px;z-index:10;backdrop-filter:blur(6px)}
+  .hud button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px}
+  .hud button:hover{background:rgba(255,255,255,.15)}
+  .bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--blue2),var(--accent));z-index:20;transition:width .3s}
+  .hint{position:fixed;top:12px;right:18px;color:rgba(255,255,255,.55);font-size:12px;z-index:10}
+  @media print{
+    html,body{background:#fff;overflow:visible}
+    .hud,.bar,.hint{display:none}
+    .deck{display:block;width:auto;height:auto}
+    .slide{position:relative;display:flex!important;width:100%;aspect-ratio:auto;min-height:100vh;box-shadow:none;border-radius:0;page-break-after:always}
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="hint">← → / 空格 翻页 · F 全屏 · P 打印</div>
+<div class="deck" id="deck">
+
+  <!-- 1 封面 -->
+  <section class="slide cover active">
+    <div class="deco"></div><div class="deco2"></div>
+    <div class="tag">本科毕业设计 · 开题答辩</div>
+    <h1>基于大模型的对话式商品搜索与对比推荐系统的设计与实现</h1>
+    <div class="meta">
+      <span>学生：<b>商竞予</b></span>
+      <span>学号：<b>2335020132</b></span>
+      <span>指导老师：<b>谢波</b></span>
+      <span>2026 年 12 月</span>
+    </div>
+  </section>
+
+  <!-- 2 目录 -->
+  <section class="slide">
+    <div class="kicker">CONTENTS</div>
+    <h2>汇报提纲</h2>
+    <div class="toc">
+      <div class="t"><i>01</i>背景与意义</div>
+      <div class="t"><i>02</i>国内外研究现状</div>
+      <div class="t"><i>03</i>研究内容与关键问题</div>
+      <div class="t"><i>04</i>研究方案与系统架构</div>
+      <div class="t"><i>05</i>评测方案</div>
+      <div class="t"><i>06</i>时间安排</div>
+    </div>
+  </section>
+
+  <!-- 3 背景 -->
+  <section class="slide">
+    <div class="kicker">01 背景与意义</div>
+    <h2>电商商品检索与对比决策的现实痛点</h2>
+    <div class="grid g3">
+      <div class="card"><span class="no">1</span><h3>需求模糊、难一次表达</h3><p>预算、用途、品牌与使用场景在浏览中逐步明确，单次关键词难以覆盖多维约束。</p></div>
+      <div class="card"><span class="no">2</span><h3>多轮修正成本高</h3><p>用户需反复改写查询、调整筛选条件，缺少上下文指代与主动澄清能力。</p></div>
+      <div class="card"><span class="no">3</span><h3>商品对比整理费力</h3><p>多款商品参数、价格、评论分散在不同详情页，人工对齐维度并判断性价比负担重。</p></div>
+    </div>
+    <p class="lead" style="margin-top:1.1em">传统“搜索框 + 筛选器 + 推荐瀑布流”交互，难以承接自然、多轮、可修正的购物决策过程。</p>
+  </section>
+
+  <!-- 4 技术机会 -->
+  <section class="slide">
+    <div class="kicker">01 背景与意义</div>
+    <h2>大模型带来新交互，幻觉问题需要约束</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>能力机会</h3>
+        <ul>
+          <li>多轮语义理解与指令遵循</li>
+          <li>查询改写、槽位抽取与澄清提问</li>
+          <li>函数调用 / 智能体工具编排</li>
+          <li>对比摘要与推荐理由自然语言生成</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>风险与对策</h3>
+        <ul>
+          <li>参数编造、知识滞后 → <strong>RAG 检索增强</strong></li>
+          <li>结构化筛选不可靠 → <strong>数据库工具调用</strong></li>
+          <li>结论不可追溯 → <strong>引用来源与模板化对比表</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 意义 -->
+  <section class="slide">
+    <div class="kicker">01 背景与意义</div>
+    <h2>研究意义</h2>
+    <div class="grid g2">
+      <div class="card"><h3>实践价值</h3><p>把模糊描述转换为可执行检索条件，自动完成筛选、参数对比与带依据的推荐解释，降低跨页面信息整理成本。</p></div>
+      <div class="card"><h3>工程复用</h3><p>形成“对话状态—混合检索—RAG 生成—工具编排”的可复用架构，可迁移到智能客服、智能选型与知识问答系统。</p></div>
+    </div>
+    <p class="small" style="margin-top:1em">理论层面：探索对话式推荐、检索增强生成与智能体工具调用在商品对比场景中的协同机制。</p>
+  </section>
+
+  <!-- 6 研究现状 -->
+  <section class="slide">
+    <div class="kicker">02 国内外研究现状</div>
+    <h2>四条技术线与本课题切入点</h2>
+    <div class="grid g4">
+      <div class="card"><h3>对话式推荐</h3><p>多轮偏好引导、反馈修正与交互评测（Jannach；赵梦媛等）。</p></div>
+      <div class="card"><h3>大模型推荐</h3><p>预训练、微调、提示三种范式，生成式推荐兴起。</p></div>
+      <div class="card"><h3>RAG 与问答</h3><p>外部知识检索缓解幻觉，检索—重排—引用链路成熟。</p></div>
+      <div class="card"><h3>购物智能体</h3><p>澄清提问、商品元数据利用与网页交互环境验证可行性。</p></div>
+    </div>
+    <p class="lead" style="margin-top:1.1em">切入点：面向中文商品参数体系，打通<strong>多轮对话 + 混合检索 + 结构化对比 + 引用溯源</strong>的可运行系统闭环。</p>
+  </section>
+
+  <!-- 7 研究内容 -->
+  <section class="slide">
+    <div class="kicker">03 研究内容</div>
+    <h2>七项主要研究内容</h2>
+    <div class="grid g4" style="grid-template-rows:repeat(2,1fr)">
+      <div class="card"><span class="no">1</span><h3>数据与知识库</h3><p>清洗、属性归一化、评论分块与向量索引。</p></div>
+      <div class="card"><span class="no">2</span><h3>对话理解</h3><p>意图、槽位、查询改写、指代消解与澄清。</p></div>
+      <div class="card"><span class="no">3</span><h3>混合检索</h3><p>关键词 + 向量 + 结构化过滤 + 重排序。</p></div>
+      <div class="card"><span class="no">4</span><h3>对比与推荐</h3><p>属性对齐、对比表、优劣势与引用式理由。</p></div>
+      <div class="card"><span class="no">5</span><h3>智能体编排</h3><p>搜索 / 筛选 / 详情 / 对比工具调用与兜底。</p></div>
+      <div class="card"><span class="no">6</span><h3>Web 系统</h3><p>流式对话、商品卡片、对比表与会话管理。</p></div>
+      <div class="card"><span class="no">7</span><h3>测试评测</h3><p>功能接口测试、检索指标与消融实验。</p></div>
+      <div class="card" style="background:var(--blue);border-color:var(--blue)"><h3 style="color:#fff">目标</h3><p style="color:#dbe8ff">可演示、可评测、可追溯的对话式购物辅助系统。</p></div>
+    </div>
+  </section>
+
+  <!-- 8 关键问题 -->
+  <section class="slide">
+    <div class="kicker">03 关键问题</div>
+    <h2>三个重点技术难题</h2>
+    <div class="grid g3">
+      <div class="card"><span class="no">Q1</span><h3>模糊需求结构化</h3><p>处理省略、指代、条件覆盖与矛盾，区分硬约束和软偏好，主动澄清并稳定改写查询。</p></div>
+      <div class="card"><span class="no">Q2</span><h3>属性对齐与事实一致</h3><p>统一参数命名与单位，结构化字段优先，对比结论可回溯到原始商品数据。</p></div>
+      <div class="card"><span class="no">Q3</span><h3>检索生成协同与性能</h3><p>平衡召回率、上下文长度、工具调用次数与响应时延，引入缓存与流式输出。</p></div>
+    </div>
+  </section>
+
+  <!-- 9 技术路线 -->
+  <section class="slide">
+    <div class="kicker">04 研究方案</div>
+    <h2>技术路线</h2>
+    <div class="chips" style="margin-bottom:1.1em">
+      <span class="chip">Python 3.11</span><span class="chip"><b>FastAPI</b></span>
+      <span class="chip">Vue 3 + TypeScript</span><span class="chip">MySQL 8</span>
+      <span class="chip">Redis</span><span class="chip">Milvus / Chroma</span>
+      <span class="chip">BGE 中文向量模型</span><span class="chip">DeepSeek / 通义千问</span>
+      <span class="chip">函数调用</span><span class="chip">LangGraph 状态编排</span>
+    </div>
+    <div class="card">
+      <h3>RAG 生成链路</h3>
+      <p>查询改写 <span class="arrow">→</span> 混合检索 <span class="arrow">→</span> 结构化过滤 <span class="arrow">→</span> 重排 <span class="arrow">→</span> 上下文拼装 <span class="arrow">→</span> 受控生成 <span class="arrow">→</span> 引用校验</p>
+    </div>
+    <p class="small" style="margin-top:.9em">模型层统一接口、可替换；密钥通过环境变量管理，不进入代码仓库。</p>
+  </section>
+
+  <!-- 10 架构 -->
+  <section class="slide">
+    <div class="kicker">04 系统架构</div>
+    <h2>分层架构与核心流程</h2>
+    <div class="layers">
+      <div class="layer"><div class="lname">前端交互层</div><div class="ldesc">对话窗口 · 流式输出 · 商品卡片 · 对比表格 · 历史会话 · 数据管理</div></div>
+      <div class="layer"><div class="lname">接口层</div><div class="ldesc">FastAPI RESTful / SSE · 鉴权 · 日志 · 统一异常处理</div></div>
+      <div class="layer"><div class="lname">智能体编排层</div><div class="ldesc">对话状态 · 意图路由 · 工具选择与调用 · 兜底回复 · 调用链记录</div></div>
+      <div class="layer"><div class="lname">检索与智能服务</div><div class="ldesc">查询理解 · 混合检索 · 重排 · 商品对比 · 推荐排序 · 评论摘要 · RAG 生成</div></div>
+      <div class="layer"><div class="lname">数据与知识层</div><div class="ldesc">MySQL 商品/会话库 · 向量库 · 评论语料 · 缓存 · 索引构建脚本</div></div>
+    </div>
+    <div class="flow">消息 → 状态更新/查询改写 → 澄清或检索 → 对比推荐工具 → 带引用回答与卡片返回</div>
+  </section>
+
+  <!-- 11 评测 -->
+  <section class="slide">
+    <div class="kicker">05 评测方案</div>
+    <h2>离线指标 + 人工评测 + 消融实验</h2>
+    <div class="grid g3">
+      <div class="card"><h3>检索与排序</h3><p>Recall@k、NDCG、命中率；关键词 / 向量 / 混合检索对比。</p></div>
+      <div class="card"><h3>理解与事实</h3><p>槽位抽取准确率、对比属性正确率、引用覆盖率、答案一致性。</p></div>
+      <div class="card"><h3>体验与性能</h3><p>任务完成轮数、用户满意度评分、首字时延与平均响应时间。</p></div>
+    </div>
+    <p class="lead" style="margin-top:1.1em">对查询改写、混合检索、重排和引用约束分别做消融，验证各模块的实际贡献。</p>
+  </section>
+
+  <!-- 12 时间 -->
+  <section class="slide">
+    <div class="kicker">06 时间安排</div>
+    <h2>关键进度节点</h2>
+    <div class="tl">
+      <div class="item"><div class="date">2026.12.26–<br>2027.01.02</div><div class="ev">线上开题答辩，提交任务书与开题报告并按意见修改</div></div>
+      <div class="item"><div class="date">2027.01.19 前</div><div class="ev">需求分析、文献综述与原型，完成中期自查</div></div>
+      <div class="item"><div class="date">2027.03.04</div><div class="ev">中期抽查：完成数据、对话理解与基础检索并汇报演示</div></div>
+      <div class="item"><div class="date">2027.04.06–04.13</div><div class="ev">完成对比推荐、编排与联调，参加系统验收</div></div>
+      <div class="item"><div class="date">2027.04.20 前</div><div class="ev">完成论文初稿并上传</div></div>
+      <div class="item"><div class="date">2027.05.01 / 05.18–21</div><div class="ev">定稿查重盲审；参加正式答辩并提交终稿</div></div>
+    </div>
+  </section>
+
+  <!-- 13 结束 -->
+  <section class="slide end">
+    <h2>恳请各位老师批评指正</h2>
+    <p>基于大模型的对话式商品搜索与对比推荐系统 · 商竞予</p>
+  </section>
+
+</div>
+
+<div class="hud">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span id="num">1 / 13</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var idx=0, total=slides.length;
+  var bar=document.getElementById('bar'), num=document.getElementById('num');
+  function show(i){
+    idx=Math.max(0,Math.min(total-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===idx);});
+    bar.style.width=((idx+1)/total*100)+'%';
+    num.textContent=(idx+1)+' / '+total;
+    location.hash='#p'+(idx+1);
+  }
+  function next(){show(idx+1);} function prev(){show(idx-1);}
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(total-1);}
+    else if(e.key==='f'||e.key==='F'){
+      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+      else{document.exitFullscreen&&document.exitFullscreen();}
+    } else if(e.key==='p'||e.key==='P'){window.print();}
+  });
+  var start=parseInt((location.hash.match(/p(\d+)/)||[])[1],10);
+  show(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
