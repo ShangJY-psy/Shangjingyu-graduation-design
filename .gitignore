@@ -33,3 +33,7 @@ Thumbs.db
 *.log
 *.tmp
 _*_template.*
+
+# 参考文献 PDF 全文（版权与体积原因仅本地保存，下载清单入库）
+docs/参考文献PDF/*
+!docs/参考文献PDF/下载清单.md
