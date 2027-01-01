@@ -58,6 +58,9 @@
   table.cmp th{background:var(--blue);color:#fff;font-weight:700}
   table.cmp td:first-child{background:var(--light);color:var(--blue);font-weight:700}
   /* 架构层 */
+  .figstack{flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:.45em}
+  .figstack img{width:94%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .figcap{font-size:clamp(10px,.82vw,12.5px);color:var(--sub);text-align:center;line-height:1.45}
   .layers{display:flex;flex-direction:column;gap:.55em;flex:1;justify-content:center}
   .layer{display:grid;grid-template-columns:12em 1fr;gap:1em;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.62em 1.1em}
   .layer .lname{font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:8px;text-align:center;padding:.5em .4em;font-size:clamp(12.5px,1.05vw,16.5px)}
@@ -289,14 +292,11 @@
   <section class="slide">
     <div class="kicker">04 系统架构</div>
     <h2>分层架构与主业务流程</h2>
-    <div class="layers">
-      <div class="layer"><div class="lname">前端交互层</div><div class="ldesc">对话窗口 · 流式输出 · 商品卡片 · 对比表格 · 历史会话 · 数据管理</div></div>
-      <div class="layer"><div class="lname">接口层</div><div class="ldesc">FastAPI RESTful / SSE · 鉴权 · 日志 · 统一异常处理</div></div>
-      <div class="layer"><div class="lname">智能体编排层</div><div class="ldesc">对话状态 · 意图路由 · 工具选择与调用 · 兜底回复 · 调用链记录</div></div>
-      <div class="layer"><div class="lname">检索与智能服务</div><div class="ldesc">查询理解 · 混合检索 · 重排 · 商品对比 · 推荐排序 · 评论摘要 · RAG 生成</div></div>
-      <div class="layer"><div class="lname">数据与知识层</div><div class="ldesc">MySQL 商品/会话库 · 向量库 · 评论语料 · Redis 缓存 · 索引构建脚本</div></div>
+    <div class="figstack">
+      <img src="../../assets/fig1-system-architecture-slide.png" alt="系统分层架构图">
+      <img src="../../assets/fig2-business-flow-slide.png" alt="主要业务流程图">
+      <p class="figcap">图 1　五层架构：上层下发请求与参数，下层返回数据、证据与生成结果　｜　图 2　主流程：消息 → 查询改写 → 检索筛选 → 对比/排序 → 生成 → 流式返回</p>
     </div>
-    <div class="flow">消息 <span class="arrow">→</span> 状态更新/查询改写 <span class="arrow">→</span> 澄清或检索 <span class="arrow">→</span> 对比推荐工具 <span class="arrow">→</span> 带引用回答与卡片返回</div>
   </section>
 
   <!-- 13 数据设计 -->
