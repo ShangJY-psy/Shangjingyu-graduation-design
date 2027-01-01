@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 800px; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #ffffff;
+    padding: 26px 32px 20px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .main { display: flex; gap: 16px; flex: 1; }
+
+  /* 左侧数据流方向箭头 */
+  .gutter { width: 52px; flex: 0 0 52px; display: flex; gap: 14px; padding: 4px 0; }
+  .col { flex: 1; position: relative; }
+  .col .shaft { position: absolute; left: 0; width: 4px; top: 10px; bottom: 10px; border-radius: 2px; }
+  .col.up .shaft   { background: linear-gradient(#2f6fb0, #8fb8dd); }
+  .col.down .shaft { background: linear-gradient(#8cc4a8, #3f8f68); }
+  .col .head { position: absolute; left: -6px; width: 0; height: 0; }
+  .col.up .head {
+    top: 0;
+    border-left: 8px solid transparent; border-right: 8px solid transparent;
+    border-bottom: 13px solid #2f6fb0;
+  }
+  .col.down .head {
+    bottom: 0;
+    border-left: 8px solid transparent; border-right: 8px solid transparent;
+    border-top: 13px solid #3f8f68;
+  }
+
+  /* 五层 */
+  .layers { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .layer {
+    display: flex;
+    border: 2px solid #cfd8e4;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fbfcfe;
+    flex: 1;
+    box-shadow: 0 1px 2px rgba(20,35,60,.05);
+  }
+  .tag {
+    width: 156px; flex: 0 0 156px; color: #fff; padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .tag .no { font-size: 12px; opacity: .92; letter-spacing: 1px; }
+  .tag .nm { font-size: 17px; font-weight: 700; letter-spacing: 1px; line-height: 1.25; }
+  .chips { flex: 1; display: flex; flex-wrap: wrap; align-content: center; gap: 8px 9px; padding: 8px 14px; }
+  .chip {
+    background: #fff; border: 1px solid #ccd6e3; border-radius: 7px;
+    padding: 6px 11px; font-size: 13.5px; color: #24303f; white-space: nowrap;
+  }
+  .l5 .tag { background: #6f5fa8; }
+  .l4 .tag { background: #2f6fb0; }
+  .l3 .tag { background: #c07d24; }
+  .l2 .tag { background: #3f8f68; }
+  .l1 .tag { background: #5f6b7a; }
+  .l5 { border-color: #d3cce9; }
+  .l4 { border-color: #c9dcec; }
+  .l3 { border-color: #eedcc1; }
+  .l2 { border-color: #cde3d6; }
+  .l1 { border-color: #d5dae1; }
+
+  /* 图例 */
+  .legend {
+    margin-top: 14px; padding-left: 68px;
+    font-size: 13px; color: #3c4858;
+    display: flex; align-items: center; gap: 26px;
+  }
+  .legend .k { font-weight: 700; }
+  .legend .blue { color: #2f6fb0; }
+  .legend .green { color: #3f8f68; }
+</style>
+</head>
+<body>
+  <div class="main">
+    <div class="gutter">
+      <div class="col up"><div class="shaft"></div><div class="head"></div></div>
+      <div class="col down"><div class="shaft"></div><div class="head"></div></div>
+    </div>
+
+    <div class="layers">
+      <div class="layer l5">
+        <div class="tag"><div class="no">第 5 层</div><div class="nm">前端交互层</div></div>
+        <div class="chips">
+          <div class="chip">对话窗口（多轮上下文）</div>
+          <div class="chip">商品卡片</div>
+          <div class="chip">对比表格</div>
+          <div class="chip">引用来源与溯源</div>
+          <div class="chip">历史会话</div>
+          <div class="chip">数据导入与管理页</div>
+        </div>
+      </div>
+
+      <div class="layer l4">
+        <div class="tag"><div class="no">第 4 层</div><div class="nm">接口层</div></div>
+        <div class="chips">
+          <div class="chip">FastAPI REST 接口</div>
+          <div class="chip">会话 / 商品 / 对比接口</div>
+          <div class="chip">WebSocket 流式推送</div>
+          <div class="chip">登录鉴权与限流</div>
+          <div class="chip">统一日志与异常处理</div>
+        </div>
+      </div>
+
+      <div class="layer l3">
+        <div class="tag"><div class="no">第 3 层</div><div class="nm">智能体编排层</div></div>
+        <div class="chips">
+          <div class="chip">对话状态管理</div>
+          <div class="chip">意图路由</div>
+          <div class="chip">工具选择与调用</div>
+          <div class="chip">澄清追问与异常兜底</div>
+          <div class="chip">答案拼装与引用组装</div>
+        </div>
+      </div>
+
+      <div class="layer l2">
+        <div class="tag"><div class="no">第 2 层</div><div class="nm">检索与智能<br>服务层</div></div>
+        <div class="chips">
+          <div class="chip">查询理解与改写</div>
+          <div class="chip">混合检索（关键词 + 向量）</div>
+          <div class="chip">结构化过滤</div>
+          <div class="chip">重排 rerank</div>
+          <div class="chip">属性对齐与商品对比</div>
+          <div class="chip">推荐排序</div>
+          <div class="chip">评论摘要</div>
+          <div class="chip">RAG 受控生成与引用校验</div>
+        </div>
+      </div>
+
+      <div class="layer l1">
+        <div class="tag"><div class="no">第 1 层</div><div class="nm">数据与知识层</div></div>
+        <div class="chips">
+          <div class="chip">MySQL 商品库（结构化参数）</div>
+          <div class="chip">向量库 Milvus / Chroma</div>
+          <div class="chip">评论语料与分块索引</div>
+          <div class="chip">会话与调用日志</div>
+          <div class="chip">Redis 热点缓存</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div><span class="blue k">↑ 上行</span>：上层向下层发起请求、下发指令与查询参数</div>
+    <div><span class="green k">↓ 下行</span>：下层向上层返回商品数据、检索证据与生成结果</div>
+  </div>
+</body>
+</html>
